@@ -1,11 +1,4 @@
-# =====================================================================
-# BATALLA DE REGISTROS - versión web (Streamlit)
-# Fundamentos de Programación - ESPOCH - Unidad 3
-# Tema: Registros (estructuras) y vectores de registros
-#
-# Es el mismo juego de la versión de consola, pero con botones.
-# Cada personaje es un REGISTRO y cada equipo es un VECTOR de registros.
-# =====================================================================
+=
 
 import random
 from dataclasses import dataclass
@@ -14,9 +7,6 @@ import streamlit as st
 st.set_page_config(page_title="Batalla de Registros", page_icon="⚔️")
 
 
-# ---------------------------------------------------------------------
-# PASO 1: Definir el REGISTRO (igual que en la versión de consola)
-# ---------------------------------------------------------------------
 @dataclass
 class Personaje:
     nombre: str      # texto
@@ -29,12 +19,7 @@ class Personaje:
     vida_max: int    # entero: sirve para dibujar la barra de vida
 
 
-# ---------------------------------------------------------------------
-# PASO 2: Crear los vectores de registros
-# Streamlit vuelve a ejecutar todo el archivo cada vez que se pulsa un
-# botón. Por eso los equipos se guardan en st.session_state: así la
-# partida no se reinicia en cada clic.
-# ---------------------------------------------------------------------
+
 def nueva_partida():
     st.session_state.heroes = [
         Personaje("Arturo", "Guerrero", 3, 100, 20, 0.20, True, 100),
@@ -59,9 +44,7 @@ enemigos = st.session_state.enemigos
 st.title("⚔️ Batalla de Registros")
 st.caption("Fundamentos de Programación - ESPOCH - Grupo 5")
 
-# ---------------------------------------------------------------------
-# PASO 3: Contar vivos de cada equipo
-# ---------------------------------------------------------------------
+
 vivos_heroes = 0
 for h in heroes:
     if h.vivo:
@@ -75,9 +58,6 @@ for e in enemigos:
 juego_terminado = vivos_heroes == 0 or vivos_enemigos == 0
 
 
-# ---------------------------------------------------------------------
-# PASO 4: Mostrar los equipos (recorrido de los vectores)
-# ---------------------------------------------------------------------
 col1, col2 = st.columns(2)
 
 with col1:
@@ -98,13 +78,10 @@ with col2:
 
 st.divider()
 
-# ---------------------------------------------------------------------
-# PASO 5: Turno del jugador (solo si la batalla sigue)
-# ---------------------------------------------------------------------
+
 if not juego_terminado:
     st.subheader("Turno " + str(st.session_state.turno))
 
-    # Listas de nombres de los que siguen vivos, para los menús
     nombres_heroes = []
     for h in heroes:
         if h.vivo:
@@ -120,7 +97,6 @@ if not juego_terminado:
     if st.button("¡Atacar!", type="primary"):
         mensajes = []
 
-        # Buscar los registros elegidos dentro de los vectores
         for h in heroes:
             if h.nombre == elegido_h:
                 atacante = h
@@ -128,7 +104,6 @@ if not juego_terminado:
             if e.nombre == elegido_e:
                 objetivo = e
 
-        # Ataque del héroe: se modifican los campos del registro
         dano = atacante.ataque
         if random.random() < atacante.critico:     # golpe crítico: doble daño
             dano = dano * 2
@@ -141,7 +116,6 @@ if not juego_terminado:
             objetivo.vivo = False
             mensajes.append(objetivo.nombre + " ha sido derrotado.")
 
-        # Turno de los enemigos: cada enemigo vivo ataca a un héroe vivo
         for e in enemigos:
             if e.vivo:
                 heroes_vivos = []
@@ -163,9 +137,7 @@ if not juego_terminado:
         st.session_state.turno += 1
         st.rerun()      # vuelve a dibujar la pantalla con los datos nuevos
 
-# ---------------------------------------------------------------------
-# PASO 6: Mensajes del último turno y resultado final
-# ---------------------------------------------------------------------
+
 if len(st.session_state.registro) > 0:
     st.subheader("Último turno")
     for m in st.session_state.registro:
